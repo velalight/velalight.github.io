@@ -56,7 +56,7 @@ async function loadAll(){
   // A successful Firestore read is authoritative, including an empty catalog.
   if(cloudSnapshotLoaded)mergedProducts.clear();
   dbProductsCache.forEach(product=>{
-    const id=product&&(product.id_||product.slug||product.pid||product.id);
+const id=product&&(product.id_||product.slug||product.pid||product._storedId||product.id);
     if(!id)return;
     if(product.active===false){
       mergedProducts.delete(String(id));
